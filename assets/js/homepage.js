@@ -42,64 +42,106 @@ const populateHomepageHero = () => {
   }
 };
 
+const populateNextParkPopup = () => {
+  const section = document.getElementById("next-popup");
+  if (!section || typeof nextParkPopup === "undefined" || !nextParkPopup) return;
+
+  const { day, startTime, endTime, host, location, lat, lon } = nextParkPopup;
+  const start = buildDateET(day, startTime);
+  const end = buildDateET(day, endTime);
+  if (end <= new Date()) return; // popup is over, hide the section
+
+  const row = (label, valueHtml, id = "") =>
+    `<div class="pb-row"><span class="pb-label">${label}</span><span${id ? ` id="${id}"` : ""}>${valueHtml}</span></div>`;
+
+  const locationHtml = location?.url
+    ? `<a href="${location.url}">${location.name}</a>`
+    : (location?.name ?? "");
+
+  section.innerHTML = `
+    <h1 class="next-popup-title">Next Park Popup</h1>
+    <div class="next-popup-table">
+    <div class="pb-info">
+      ${host ? row("Host", host) : ""}
+      ${row("Date", start.toLocaleString("en-US", dateDisplayOptions))}
+      ${row("Time", formatTimeRange(start, end))}
+      ${lat != null && lon != null ? row("Forecast", "Loading…", "next-popup-forecast") : ""}
+      ${locationHtml ? row("Location", locationHtml, "next-popup-location") : ""}
+    </div>
+    </div>`;
+
+  const forecastEl = document.getElementById("next-popup-forecast");
+  if (forecastEl) {
+    fetchForecast(start, lat, lon)
+      .then(({ description, temp, wind }) => {
+        forecastEl.textContent = `${description} · ${temp}°F · ${wind} mph winds`;
+      })
+      .catch(() => {
+        forecastEl.textContent = "Forecast unavailable";
+      });
+  }
+};
+
+const populateFeaturedSection = () => {
+  const section = document.getElementById("featured-section");
+  if (!section || typeof featuredSection === "undefined" || !featuredSection)
+    return;
+
+  const { title, copy, buttonText, buttonLink } = featuredSection;
+  if (!title && !copy) return;
+
+  if (title) {
+    const heading = document.createElement("h1");
+    heading.className = "featured-section-title";
+    heading.textContent = title;
+    section.appendChild(heading);
+  }
+  if (copy) {
+    const body = document.createElement("div");
+    body.className = "featured-section-copy";
+    body.innerHTML = copy; // raw HTML from settings.js
+    section.appendChild(body);
+  }
+  if (buttonText && buttonLink) {
+    const cta = document.createElement("div");
+    cta.className = "cover-cta";
+    const link = document.createElement("a");
+    link.className = "button";
+    link.href = buttonLink;
+    link.textContent = buttonText;
+    cta.appendChild(link);
+    section.appendChild(cta);
+  }
+};
+
 const populateHomepageText = () => {
   console.debug("Setting homepage text...");
   populateHomepageHero();
+  populateNextParkPopup();
+  populateFeaturedSection();
   if (articlesTitle && articlesTitle.length) {
     let section = document.getElementById("articles-section-title");
     section.innerHTML += articlesTitle;
-  }
-  if (programmingSubtitle && programmingSubtitle.length) {
-    let section = document.getElementById("programming-subtitle");
-    section.innerHTML += programmingSubtitle;
   }
   if (newsletterSubtitle && newsletterSubtitle.length) {
     let section = document.getElementById("articles-section-subtitle");
     section.innerHTML += newsletterSubtitle;
   }
-  // TODO: add subtitles to programming and monthly newsletters
-};
-
-const populateHomepageCards = () => {
-  const setSectionAttributes = () => {
-    console.debug("Setting section attributes...");
-    let section = document.getElementById("card-container");
-    section.setAttribute("class", "card-container");
-  };
-
-  const createCardElements = () => {
-    console.debug("Creating card elements...");
-    let section = document.getElementById("card-container");
-    cards.map((card) => {
-      const cardElement = `
-        <a href="${card.url}" class="cover-card-link">
-            <div class="cover-card" style="background-image: url(${card.image});">
-                <div class="gradient">
-                    <span class="card-title">
-                        ${card.title}
-                    </span>
-                </div>
-            </div>
-        </a>
-        `;
-      section.innerHTML += cardElement;
-    });
-  };
-
-  if (cards && cards.length > 0) {
-    setSectionAttributes();
-    createCardElements();
-  }
+  // TODO: add a subtitle to the monthly newsletter
 };
 
 const populateGetInvolvedSection = () => {
   console.debug("Setting get involved section...");
   let section = document.getElementById("get-involved-section");
   if (getInvolvedSections && getInvolvedSections.length > 0) {
-    section.innerHTML += `<h2 class="section-title">Get Involved</h2>`;
+    section.innerHTML += `<h1 class="section-title">Get Involved</h1>`;
     const teacup = document.createElement("div");
-    teacup.className = "teacup-break mt-3";
-    teacup.textContent = "🍵";
+    teacup.className = "section-separator section-separator--flipped mt-3";
+    const img = document.createElement("img");
+    img.src = section.dataset.dividerSrc;
+    img.alt = "";
+    img.setAttribute("role", "presentation");
+    teacup.appendChild(img);
     section.after(teacup);
   }
   section.classList.add("section-title-container");
@@ -131,5 +173,4 @@ const populateGetInvolvedSection = () => {
 };
 
 populateHomepageText();
-populateHomepageCards();
 populateGetInvolvedSection();

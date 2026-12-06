@@ -7,32 +7,24 @@
         {{/if}}
 
         <div id="homepage-hero-text" class="cover-description"></div>
-    </div>
-    <div class="teacup-break mt-3">
-        🍵
-    </div>
-    <div class="card-section-title">
-        <h2 class="mb-4">{{@custom.card_section_title}}</h2>
-        <div id="programming-subtitle" class="italic"></div>
-        <div class="center-content mt-1">
-            <div class="cover-cta">
-                <a class="button members-subscribe" href="/calendar">View Calendar</a>
-            </div>
+        <div class="section-separator mt-3">
+            <img src="{{asset 'images/spiral.svg'}}" alt="" role="presentation">
         </div>
+        <div id="next-popup" class="next-popup"></div>
+        <div class="section-separator section-separator--flipped mt-3">
+            <img src="{{asset 'images/spiral.svg'}}" alt="" role="presentation">
+        </div>
+        <div id="featured-section" class="featured-section"></div>
     </div>
-    <section id="card-container">
-    </section>
-    <div class="cover-cta-container align-center view-calendar-button">
+    <div class="section-separator mt-3">
+        <img src="{{asset 'images/spiral.svg'}}" alt="" role="presentation">
     </div>
-
-    <div class="teacup-break mt-3">
-        🍵
-    </div>
-    <div id="get-involved-section" class="">
+    {{!-- data-divider-src: the divider JS inserts after this section (flipped, to keep alternating) --}}
+    <div id="get-involved-section" class="" data-divider-src="{{asset 'images/spiral.svg'}}">
     </div>
     <div class="section-title-container">
         <div>
-            <h2 id="articles-section-title" class="mb-4"></h2>
+            <h1 id="articles-section-title" class="mb-4"></h1>
         </div>
         <div id="articles-section-subtitle" class="italic"></div>
         {{#if @site.members_enabled}}
@@ -47,5 +39,6 @@
     </div>
 
     <script src="{{asset 'js/settings.js'}}"></script>
+    <script src="{{asset 'js/popupUtils.js'}}"></script>
     <script src="{{asset 'js/homepage.js'}}"></script>
 </div>

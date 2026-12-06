@@ -55,7 +55,7 @@ The Gulp build concatenates shared Ghost theme assets + `assets/js/lib/*.js` + `
 | File | Purpose |
 |---|---|
 | `main.js` | Entry point; initializes Owl Carousel for featured posts and infinite scroll pagination |
-| `settings.js` | **Site content config** — edit this to change homepage text, cards, and signup page copy |
+| `settings.js` | **Site content config** — edit this to change homepage text, popup, featured section, and signup page copy |
 | `homepage.js` | Reads variables from `settings.js` and injects them into the DOM on the home page |
 | `signup.js` | Reads variables from `settings.js` and injects signup/members description text |
 | `events.js` | Fetches events from Google Calendar API and renders them; loaded directly by `events.hbs` (not bundled) |
@@ -77,12 +77,11 @@ Ghost Admin exposes these settings to the theme:
 - `color_scheme`: Auto / Light / Dark (controls `theme-dark`/`theme-light` class on `<html>`)
 - `white_logo_for_dark_mode`: alternate logo image for dark mode
 - `show_author` / `show_related_posts`: post-level toggles
-- `card_section_title`: text label for the homepage card grid section
 
 ## Updating Site Content
 
-All homepage text, card data, and signup page copy is configured in **`assets/js/settings.js`**. This is a plain JS file (not a build artifact) with documented variables at the top. Edit it directly to change:
+All homepage text, popup/featured-section data, and signup page copy is configured in **`assets/js/settings.js`**. This is a plain JS file (not a build artifact) with documented variables at the top. Edit it directly to change:
 - `description` — hero text on the home page
-- `articlesTitle` / `programmingSubtitle` / `newsletterSubtitle` — homepage section labels
-- `cards` — modality card grid (title, image URL, link URL)
+- `articlesTitle` / `newsletterSubtitle` — homepage section labels
+- `nextParkPopup` / `featuredSection` — the Next Park Popup table and the featured section below it
 - `signupDescription` / `membersDescription` — signup page copy

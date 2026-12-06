@@ -88,10 +88,6 @@
         "type": "boolean",
         "default": true,
         "group": "post"
-      },
-      "card_section_title": {
-        "type": "text",
-        "group": "homepage"
       }
     }
   },

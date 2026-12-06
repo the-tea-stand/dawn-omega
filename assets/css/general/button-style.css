@@ -1,0 +1,22 @@
+/* Shared look for every call-to-action button.
+   Imported last in screen.css so it wins over per-page button styles. */
+.button,
+.gh-btn,
+.gh-head-btn,
+.single-cta-button,
+.plan-button,
+.confirm-dialog-button,
+.account-cta,
+.account-cancel-cta,
+.button:hover,
+.gh-btn:hover,
+.gh-head-btn:hover,
+.confirm-dialog-button:hover,
+.account-cta:hover,
+.account-cancel-cta:hover {
+    font-family: "IBM Plex Mono", Menlo, Consolas, Monaco, monospace;
+    border: 2px solid #3c2b1c;
+    border-radius: 0;
+    text-transform: uppercase;
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}

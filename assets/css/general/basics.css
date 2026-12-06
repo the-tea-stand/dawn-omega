@@ -56,21 +56,7 @@ h6 {
     text-decoration: underline;
 }
 
-/* Buttons and navigation links use the heading font */
-button,
-input[type="button"],
-input[type="submit"],
-.button,
-.gh-btn,
-.gh-head-btn,
-.form-button,
-.home-button,
-.single-cta-button,
-.plan-button,
-.confirm-dialog-button,
-.view-calendar-button,
-.account-cta,
-.cover-cta a,
+/* Navigation links use the heading font (buttons are styled in button-style.css) */
 #gh-head .gh-head-menu,
 #gh-head .gh-head-menu a,
 #gh-head .nav a,

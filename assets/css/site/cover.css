@@ -41,19 +41,21 @@
     align-items: center;
 }
 
-.card-section-title {
-    display: flex;
-    justify-content: center;
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-    flex-direction: column;
-    text-align: center;
-    width: 100%;
-}
-
-.teacup-break {
+.section-separator {
     text-align: center;
     font-size: 2rem;
+    padding: 5rem 0;
+}
+
+.section-separator img {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+}
+
+/* Every other divider is mirrored across the vertical axis */
+.section-separator--flipped img {
+    transform: scaleX(-1);
 }
 
 .mt-1 {
@@ -91,10 +93,10 @@
 }
 
 .get-involved-item {
-    outline: 1px solid var(--brand-color);
-    border-radius: 7px;
+    outline: 1px solid #000;
+    border-radius: 0;
     padding: 2.5rem;
-    max-width: 600px;
+    max-width: 500px;
     margin-left: auto;
     margin-right: auto;
     margin-bottom: 2rem;
@@ -106,76 +108,12 @@
 
 .get-involved-description {
     font-size: 1.6rem;
-    color: var(--secondary-text-color);
+    color: #000;
     margin-bottom: 1.25rem;
-    max-width: 350px;
+    max-width: 250px;
+    text-transform: lowercase;
     margin-left: auto;
     margin-right: auto;
-}
-
-.card-container {
-    display: flex;
-    flex-wrap: wrap;
-    margin-left: auto;
-    margin-right: auto;
-    grid-gap: 20px;
-    justify-content: space-around;
-    max-width: 800px;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.cover-card-link {
-    flex: 1;
-    max-width: 420px;
-    min-width: 370px;
-    display: block;
-}
-
-.cover-card {
-    width: 100%;
-    height: 100%;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: end;
-    background: var(--white);
-    border-radius: 7px;
-    min-height: 200px;
-    transition: border-color 0.25s ease-in-out;
-    background-size: cover;
-    background-repeat: no-repeat;
-    border: 3px solid var(--brand-color);
-}
-
-@media (max-width: 767px) {
-    .cover-card-link {
-        min-width: 100%;
-        max-width: 100%;
-    }
-}
-
-.view-calendar-button {
-    margin-top: 5rem;
-    margin-bottom: 5rem;
-}
-
-
-.gradient {
-    display: flex;
-    padding: 2rem 2rem 1.5rem 2rem;
-    width: 100%;
-    background-image: linear-gradient(to bottom, rgba(255,0,0,0), rgba(75,75,75,0.75));
-    justify-content: center;
-    border-radius: 7px;
-
-}
-
-.card-title {
-    font-size: 2rem;
-    font-weight: 800;
-    color: white;
-    background: none;
 }
 
 .margin-left {
@@ -191,12 +129,6 @@
 
 .italic {
     font-style: italic;
-}
-
-.cover-cta-container {
-    margin-bottom: -32px;
-    z-index: 3;
-    position: relative;
 }
 
 header {
@@ -233,4 +165,75 @@ body {
     position: absolute;
     top: var(--cups-pad-y);
     right: var(--cups-pad-x);
+}
+
+
+/* Next Park Popup (below the hero text) */
+.next-popup {
+    /* .cover-content is capped at 520px, so size this against the viewport
+       to let the table container reach 600px */
+    width: min(600px, calc(100vw - 4rem));
+    margin-top: 2.5rem;
+}
+
+.next-popup:empty {
+    display: none;
+}
+
+.next-popup-title {
+    margin-bottom: 0;
+}
+
+.next-popup .pb-info,
+.next-popup .pb-info a {
+    font-family: var(--font-heading);
+}
+
+.next-popup .pb-info {
+    margin-top: 0;
+    column-gap: 5rem;
+}
+
+.next-popup .pb-label {
+    color: #000;
+    font-size: inherit;
+    font-weight: 400;
+    text-transform: lowercase;
+}
+
+.next-popup .pb-row span:not(.pb-label),
+.next-popup .pb-row a {
+    font-weight: 700;
+}
+
+.next-popup-table {
+    max-width: 600px;
+    margin-top: 2.5rem;
+    padding: 2.5rem 1.5rem;
+    outline: 1px solid #000;
+}
+
+/* Featured section (below the Next Park Popup) */
+.featured-section {
+    margin-top: 2.5rem;
+}
+
+.featured-section:empty {
+    display: none;
+}
+
+.featured-section-title {
+    margin-bottom: 1rem;
+}
+
+.featured-section-copy {
+    margin-bottom: 2rem;
+}
+
+.featured-section-copy p + p {
+    margin-top: 1.5rem;
+}
+
+.featured-section .cover-cta {
+    justify-content: center;
 }

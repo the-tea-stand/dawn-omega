@@ -25,67 +25,8 @@ const homepageHero = {
 
 const articlesTitle = "Newsletter";
 
-const programmingSubtitle =
-  "";
-
 const newsletterSubtitle =
   "";
-
-// Modality cards on homepage
-//
-// Notes:
-// Make sure cards.url is a full link!
-// Notice those quotations
-// Hit me if you have any questions
-//
-// e.g.
-// const cards = [
-//     {
-//         title: 'Distros',
-//         image: 'https://www.gpb.org/sites/default/files/2024-06/062124_food_distro_01.jpg',
-//         url: 'http://theteastand.org/distros/'
-//     },
-//     {
-//         title: 'Popups',
-//         image: 'https://www.gpb.org/sites/default/files/2024-06/062124_food_distro_01.jpg',
-//         url: 'https://theteastand.org/popups/'
-//     },
-// ]
-
-const cards = [
-  {
-    title: "⛩️ Park Popups",
-    url: "https://www.theteastand.org/park-popups/",
-    image: "https://i.postimg.cc/k59bH6XL/popup.png",
-  },
-  {
-    title: "🥬 Distros",
-    url: "https://www.theteastand.org/distros/",
-    image: "https://i.postimg.cc/KvM3vr1d/distro.png",
-  },
-  {
-    title: "🫖 Tea Talks",
-    url: "https://www.theteastand.org/tea-talks/",
-    image: "https://i.postimg.cc/8c0FrX8v/DSCF0837.jpg",
-  },
-  {
-    title: "📀 Steeped in Sound",
-    url: "https://www.theteastand.org/steeped-in-sound/",
-    image: "https://i.postimg.cc/zv9LF3ct/steeped.png",
-  },
-  //  {
-  //    title: "🪷 Silent Sanctuary",
-  //    url: "https://www.theteastand.org/silent-sanctuary/",
-  //    image:
-  //      "https://i.postimg.cc/5yHYz8nQ/silent-sanctuary.png",
-  //  },
-  //  {
-  //   title: "🌀 Perpetual Brew",
-  //    url: "https://www.theteastand.org/perpetual-brew/",
-  //    image:
-  //      "https://i.postimg.cc/tg5xGqsJ/perpetual-brew.png",
-  //  },
-];
 
 // Get Involved Section
 //
@@ -331,6 +272,47 @@ Moustafa Abdelaziz, Sam Aberbuch, Robin Achtstetter, Shamile Aldossary, Hannah A
 `;
 
 // ------------------------------------------ Perpetual Brew  ------------------------------------------
+
+// Next Park Popup (homepage, below the hero text)
+//
+// Notes:
+// day - "YYYY-MM-DD"
+// startTime / endTime - "HH:MM" in New York time (ET)
+// host - string, name of whoever is hosting
+// location.name / location.url - where the popup is, linked to a map
+// lat / lon - coordinates used for the weather forecast
+// The section hides itself once the popup has ended, or if this is null.
+// NOTE: these values are placeholders. Update them.
+const nextParkPopup = {
+  day: "2026-12-13",
+  startTime: "12:00",
+  endTime: "16:00",
+  host: "TBD",
+  location: {
+    name: "Maria Hernandez Park",
+    url: "https://maps.app.goo.gl/H2d4RDPAAC3yRDmR8",
+  },
+  lat: 40.704011,
+  lon: -73.922854,
+};
+
+// Featured section (homepage, directly below the Next Park Popup)
+//
+// Notes:
+// title - string, rendered as plain text
+// copy - string, raw HTML (e.g. "<p>Hello <b>there</b></p>")
+// buttonText / buttonLink - the button is only shown when both are set
+// The section hides itself if this is null, or if title and copy are both empty.
+// NOTE: buttonLink is still a placeholder. Update it.
+const featuredSection = {
+  title: "bōcha issue 6",
+  copy: `
+    <p>issue 5 of our quarterly, riso-printed zine features interviews, poems, tea guides, maps, and more — all rooted in our work of serving free tea for all.</p>
+    <p>for $9+/mo, you can receive every issue of bōcha delivered to your door, along with curated seasonal teas and several other perks!</p>
+  `,
+  buttonText: "subscribe + support →",
+  buttonLink: "https://www.theteastand.org/", // TODO: replace with the real subscribe link
+};
 
 // Perpetual Brew Schedule
 //
