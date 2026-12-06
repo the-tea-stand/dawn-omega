@@ -97,7 +97,6 @@
 
     .nav-dropdown-menu {
         position: static;
-        align-items: center;
         gap: 12px;
         width: fit-content;
         margin: 16px auto 0;
