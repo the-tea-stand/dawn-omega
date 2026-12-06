@@ -88,18 +88,26 @@
 
 /* Hamburger menu: links render inline beneath the toggle, styled like the other nav links */
 @media (max-width: 767px) {
+    /* Shrink-wrap and center the group so the summary text and the menu's
+       green border share the same left edge */
+    .nav-dropdown > details {
+        width: fit-content;
+        margin: 0 auto;
+    }
+
     #gh-head .nav-dropdown > details > summary.nav-dropdown-toggle {
         font-size: 2.6rem;
         font-weight: 600;
-        text-align: center;
+        text-align: left;
         text-transform: none;
+        width: fit-content;
     }
 
     .nav-dropdown-menu {
         position: static;
         gap: 12px;
         width: fit-content;
-        margin: 16px auto 0;
+        margin: 16px 0 0;
         padding: 0 0 0 20px;
         background: none;
         outline: none;
