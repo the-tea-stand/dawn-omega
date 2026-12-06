@@ -29,7 +29,7 @@
                     {{#match "active,unpaid,past_due,trialing" "~" sub.status}}
                     <div class="account-value-row">
                         <span class="account-value">{{sub.tier.name}}</span>
-                        <span class="status-pill status-active">{{#match sub.status "past_due"}}Past
+                        <span class="status-pill status-{{sub.status}}">{{#match sub.status "past_due"}}Past
                             due{{else}}{{sub.status}}{{/match}}</span>
                     </div>
                     <span class="value-description">${{price sub.plan.amount}}/{{sub.plan.interval}}</span>
