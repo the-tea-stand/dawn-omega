@@ -37,6 +37,31 @@
     font-weight: 600;
 }
 
+.status-pill {
+    display: inline-block;
+    padding: 0.2rem 1rem;
+    border-radius: 999px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-transform: capitalize;
+    color: var(--pill-color);
+    background: color-mix(in srgb, var(--pill-color) 15%, transparent);
+}
+
+.status-active {
+    --pill-color: #16a34a;
+}
+
+.status-past_due,
+.status-unpaid {
+    --pill-color: #ea580c;
+}
+
+.status-trialing {
+    --pill-color: #9333ea;
+}
+
 .value-description {
     color: var(--color-secondary-text);
     font-size: 1.4rem;

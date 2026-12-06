@@ -28,10 +28,11 @@
                     {{!-- show active, payment-issue states,trialing, not canceled/paused --}}
                     {{#match "active,unpaid,past_due,trialing" "~" sub.status}}
                     <span class="account-value">{{sub.tier.name}}</span>
+                    <span class="status-pill status-{{sub.status}}">{{#match sub.status "past_due"}}Past due{{else}}{{sub.status}}{{/match}}</span>
                     <span class="value-description">${{price sub.plan.amount}}/{{sub.plan.interval}}</span>
                     <span class="value-description">{{#if sub.cancel_at_period_end}}Ends{{else}}Renews{{/if}} {{date
                         sub.current_period_end format="MMMM D, YYYY"}}</span>
-                    {{/match}}
+                    {{/match}}I
                     {{/foreach}}
                 </div>
                 <a class="account-cta" href="/signup">Change</a>
