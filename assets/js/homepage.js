@@ -1,9 +1,50 @@
+const formatCount = (n) => Math.round(n).toLocaleString("en-US");
+
+// Counts the text of `el` up from 0 to `target` with an ease-out curve.
+const animateCount = (el, target, duration = 1200) => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    el.textContent = formatCount(target);
+    return;
+  }
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = formatCount(target * eased);
+    if (progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+
+const populateHomepageHero = () => {
+  const section = document.getElementById("homepage-hero-text");
+  if (!section || !homepageHero) return;
+
+  const { lines = [], cupsServed = null } = homepageHero;
+  const hasCups = Number.isFinite(cupsServed);
+  const parts = [];
+
+  if (lines.length) {
+    parts.push(lines.join("<br/>"));
+  }
+  if (hasCups) {
+    // The final value is rendered invisibly first to reserve the full width,
+    // so the layout doesn't shift while the visible number counts up.
+    parts.push(
+      `We've served <span class="cups-served-wrapper"><span class="cups-served-sizer" aria-hidden="true">${formatCount(cupsServed)}</span><span id="cups-served" class="cups-served" aria-label="${formatCount(cupsServed)}">0</span></span> cups of free tea<br/>since 2022.`,
+    );
+  }
+
+  section.innerHTML = `<span>${parts.join("<br/><br/>")}</span>`;
+
+  if (hasCups) {
+    animateCount(document.getElementById("cups-served"), cupsServed);
+  }
+};
+
 const populateHomepageText = () => {
   console.debug("Setting homepage text...");
-  if (description && description.length) {
-    let section = document.getElementById("cover-description");
-    section.innerHTML += description;
-  }
+  populateHomepageHero();
   if (articlesTitle && articlesTitle.length) {
     let section = document.getElementById("articles-section-title");
     section.innerHTML += articlesTitle;

@@ -8,8 +8,20 @@
 // This is a site to test your HTML: https://onecompiler.com/html/
 // It can also just be a regular string, e.g. "This is a string"
 
-const description =
-  "<span>We serve free tea to cultivate trust<br/>& connection around Brooklyn.<br/><br/>To date, we've served<br/>14,797 cups of free tea!</span>";
+// Hero text on the home page, rendered by homepage.js into #homepage-hero-text.
+//
+// Notes:
+// lines: array of strings, each rendered on its own line.  Each should be
+//   well-formed HTML (or just a regular string).
+// cupsServed: number of cups of tea served so far.  Rendered as its own line
+//   below `lines` with thousands separators.  Set to null to omit it.
+const homepageHero = {
+  lines: [
+    "We serve free tea to cultivate trust",
+    "& connection around Brooklyn.",
+  ],
+  cupsServed: 14797,
+};
 
 const articlesTitle = "Newsletter";
 

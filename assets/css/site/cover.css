@@ -210,3 +210,27 @@ body {
     background-position: top center;
     background-repeat: repeat-y;
 }
+
+/* Animated "cups served" counter: the hidden sizer reserves the final width */
+.cups-served-wrapper {
+    --cups-pad-y: 0.2em;
+    --cups-pad-x: 0.5em;
+    position: relative;
+    display: inline-block;
+    padding: var(--cups-pad-y) var(--cups-pad-x);
+    font-family: "IBM Plex Mono", Menlo, Consolas, Monaco, monospace;
+    font-variant-numeric: tabular-nums;
+    background-color: #ffb68d;
+    border: 1px solid var(--darker-gray-color);
+    font-weight: bold;
+}
+
+.cups-served-sizer {
+    visibility: hidden;
+}
+
+.cups-served {
+    position: absolute;
+    top: var(--cups-pad-y);
+    right: var(--cups-pad-x);
+}
