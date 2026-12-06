@@ -200,9 +200,13 @@
 }
 
 header {
-    background-color: #FFF6F0 !important
+    background-color: transparent !important;
 }
 
 body {
-    background-color: #FFF6F0
+    background-color: #FFF6F0;
+    background-image: url("../images/background.png");
+    background-size: 100% auto;
+    background-position: top center;
+    background-repeat: repeat-y;
 }

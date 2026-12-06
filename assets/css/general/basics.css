@@ -18,6 +18,7 @@
     --animation-base: ease-in-out;
     --font-sans: Mulish, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
     --font-serif: Lora, Times, serif;
+    --font-heading: "Josefin Sans", -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif;
     --font-mono: Menlo, Consolas, Monaco, Liberation Mono, Lucida Console, monospace;
     --navbar-height: 80px;
     --content-font-size: 1.7rem;
@@ -31,6 +32,7 @@
 }
 
 body {
+    font-family: var(--font-serif);
     color: var(--primary-text-color);
     background-color: var(--white-color);
 }
@@ -45,10 +47,36 @@ h3,
 h4,
 h5,
 h6 {
-    font-weight: 800;
+    font-family: var(--font-heading);
+    font-weight: 700; /* Josefin Sans tops out at 700 */
     color: var(--darker-gray-color);
 }
 
 .link {
     text-decoration: underline;
+}
+
+/* Buttons and navigation links use the heading font */
+button,
+input[type="button"],
+input[type="submit"],
+.button,
+.gh-btn,
+.gh-head-btn,
+.form-button,
+.home-button,
+.single-cta-button,
+.plan-button,
+.confirm-dialog-button,
+.view-calendar-button,
+.account-cta,
+.cover-cta a,
+#gh-head .gh-head-menu,
+#gh-head .gh-head-menu a,
+#gh-head .nav a,
+#gh-head .nav-dropdown-toggle,
+#gh-head .nav-dropdown-menu a,
+#gh-head .gh-head-actions,
+#gh-head .gh-head-link {
+    font-family: var(--font-heading);
 }
