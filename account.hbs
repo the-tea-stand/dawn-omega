@@ -25,8 +25,8 @@
             <section class="account-section">
                 <div class="account-details">
                     {{#foreach @member.subscriptions as |sub|}}
-                    {{!-- show active + payment-issue states, not trialing/canceled/paused --}}
-                    {{#match "active,unpaid,past_due" "~" sub.status}}
+                    {{!-- show active, payment-issue states,trialing, not canceled/paused --}}
+                    {{#match "active,unpaid,past_due,trialing" "~" sub.status}}
                     <span class="account-value">{{sub.tier.name}}</span>
                     <span class="value-description">${{price sub.plan.amount}}/{{sub.plan.interval}}</span>
                     <span class="value-description">{{#if sub.cancel_at_period_end}}Ends{{else}}Renews{{/if}} {{date
@@ -41,7 +41,7 @@
             <section class="account-section">
                 <div class="account-details">
                     {{#foreach @member.subscriptions as |sub|}}
-                    {{#match "active,unpaid,past_due" "~" sub.status}}
+                    {{#match "active,unpaid,past_due,trialing" "~" sub.status}}
                     <span class="account-value">Billing</span>
                     <span class="value-description">•••• •••• •••• {{sub.default_payment_card_last4}}</span>
                     {{/match}}
