@@ -42,14 +42,37 @@ const populateHomepageHero = () => {
   }
 };
 
+// Returns the first popup that hasn't ended yet, earliest start first, with
+// parkPopupDefaults filled in.  Returns null if there is none.
+const findNextParkPopup = () => {
+  if (typeof parkPopups === "undefined" || !Array.isArray(parkPopups)) {
+    return null;
+  }
+  const defaults = typeof parkPopupDefaults === "undefined" ? {} : parkPopupDefaults;
+  const now = new Date();
+
+  const upcoming = parkPopups
+    .filter((popup) => popup && popup.day && popup.startTime && popup.endTime)
+    .map((popup) => ({
+      ...defaults,
+      ...popup,
+      start: buildDateET(popup.day, popup.startTime),
+      end: buildDateET(popup.day, popup.endTime),
+    }))
+    .filter((popup) => popup.end > now)
+    .sort((a, b) => a.start - b.start);
+
+  return upcoming[0] ?? null;
+};
+
 const populateNextParkPopup = () => {
   const section = document.getElementById("next-popup");
-  if (!section || typeof nextParkPopup === "undefined" || !nextParkPopup) return;
+  if (!section) return;
 
-  const { day, startTime, endTime, host, location, lat, lon } = nextParkPopup;
-  const start = buildDateET(day, startTime);
-  const end = buildDateET(day, endTime);
-  if (end <= new Date()) return; // popup is over, hide the section
+  const popup = findNextParkPopup();
+  if (!popup) return; // nothing upcoming, hide the section
+
+  const { host, location, lat, lon, start, end } = popup;
 
   const row = (label, valueHtml, id = "") =>
     `<div class="pb-row"><span class="pb-label">${label}</span><span${id ? ` id="${id}"` : ""}>${valueHtml}</span></div>`;
@@ -135,14 +158,14 @@ const populateGetInvolvedSection = () => {
   let section = document.getElementById("get-involved-section");
   if (getInvolvedSections && getInvolvedSections.length > 0) {
     section.innerHTML += `<h1 class="section-title">Get Involved</h1>`;
-    const teacup = document.createElement("div");
-    teacup.className = "section-separator section-separator--flipped mt-3";
+    const separator = document.createElement("div");
+    separator.className = "section-separator section-separator--flipped mt-3";
     const img = document.createElement("img");
     img.src = section.dataset.dividerSrc;
     img.alt = "";
     img.setAttribute("role", "presentation");
-    teacup.appendChild(img);
-    section.after(teacup);
+    separator.appendChild(img);
+    section.after(separator);
   }
   section.classList.add("section-title-container");
   getInvolvedSections.map((item) => {

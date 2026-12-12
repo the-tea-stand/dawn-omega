@@ -83,5 +83,5 @@ Ghost Admin exposes these settings to the theme:
 All homepage text, popup/featured-section data, and signup page copy is configured in **`assets/js/settings.js`**. This is a plain JS file (not a build artifact) with documented variables at the top. Edit it directly to change:
 - `description` — hero text on the home page
 - `articlesTitle` / `newsletterSubtitle` — homepage section labels
-- `nextParkPopup` / `featuredSection` — the Next Park Popup table and the featured section below it
+- `parkPopups` / `featuredSection` — the list of park popups (the next upcoming one is shown in the Next Park Popup table) and the featured section below it
 - `signupDescription` / `membersDescription` — signup page copy

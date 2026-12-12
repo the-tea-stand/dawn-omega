@@ -257,8 +257,8 @@ const membersDescription = `
 <div>
 <b>For those outside the US:</b> due to high shipping prices, we cannot offer the perks as listed above (except for Sippers). Alternatives include less frequent shipments and/or increasing your monthly contribution amount. Reach out to miles@theteastand.org and we'll work something out!
 </div>
-<div class="text-align-center">
-🍵
+<div class="section-separator">
+<img src="/assets/images/spiral.svg" alt="" role="presentation">
 </div>
 <div>
 <b>We are so grateful to all of our supporters:</b>
@@ -273,21 +273,23 @@ Moustafa Abdelaziz, Sam Aberbuch, Robin Achtstetter, Shamile Aldossary, Hannah A
 
 // ------------------------------------------ Perpetual Brew  ------------------------------------------
 
-// Next Park Popup (homepage, below the hero text)
+// Park Popups (homepage "Next Park Popup" section, below the hero text)
 //
 // Notes:
+// parkPopups is a list of events, in any order.  The homepage shows the first
+// one that hasn't ended yet (a popup that is happening right now still counts).
+// If every popup is over, or the list is empty, the section hides itself.
+//
+// Each popup:
 // day - "YYYY-MM-DD"
 // startTime / endTime - "HH:MM" in New York time (ET)
-// host - string, name of whoever is hosting
-// location.name / location.url - where the popup is, linked to a map
-// lat / lon - coordinates used for the weather forecast
-// The section hides itself once the popup has ended, or if this is null.
-// NOTE: these values are placeholders. Update them.
-const nextParkPopup = {
-  day: "2026-12-13",
-  startTime: "12:00",
-  endTime: "16:00",
-  host: "TBD",
+// host - string, name of whoever is hosting (optional)
+// location - { name, url }, linked to a map (optional, overrides the default)
+// lat / lon - coordinates for the weather forecast (optional, override the default)
+//
+// parkPopupDefaults fills in location / lat / lon for any popup that omits them.
+// NOTE: the popups below are placeholders. Update them.
+const parkPopupDefaults = {
   location: {
     name: "Maria Hernandez Park",
     url: "https://maps.app.goo.gl/H2d4RDPAAC3yRDmR8",
@@ -295,6 +297,15 @@ const nextParkPopup = {
   lat: 40.704011,
   lon: -73.922854,
 };
+
+const parkPopups = [
+  {
+    day: "2026-12-13",
+    startTime: "12:00",
+    endTime: "16:00",
+    host: "TBD",
+  },
+];
 
 // Featured section (homepage, directly below the Next Park Popup)
 //
