@@ -68,7 +68,7 @@
         <div class="flex-col">
             {{#if @member.paid}}
             <div class="account-cancel-container">
-                {{#foreach @member.subscriptions as |sub|}} {{#match "active,unpaid,past_due" "~" sub.status}}
+                {{#foreach @member.subscriptions as |sub|}} {{#match "active,unpaid,past_due,trialing" "~" sub.status}}
                 {{cancel_link class="account-cancel-cta" errorClass="account-cancel-error"}} {{/match}} {{/foreach}}
             </div>
             {{/if}}
